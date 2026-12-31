@@ -18,11 +18,11 @@ android {
         minSdk = 26
         targetSdk = 34
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 9
-        versionName = "2.6.1"
+        versionCode = 10
+        versionName = "2.6.2"
 
         // The IntelDes web/server this app can sign in to (login + QR pairing). HTTPS only.
-        buildConfigField("String", "SERVER_URL", "\"https://inteldes.at-in.site\"")
+        buildConfigField("String", "SERVER_URL", "\"https://inteldes.upokoro.id\"")
         buildConfigField("long", "BUILD_TIME_MS", "${System.currentTimeMillis()}L")
 
         // arm64-v8a covers virtually every real device sold since ~2017 (incl. the

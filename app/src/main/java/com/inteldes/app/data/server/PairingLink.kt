@@ -15,13 +15,17 @@ data class PairingLink(val code: String, val kind: Kind) {
     companion object {
         private val CODE = Regex("^[A-Za-z0-9_-]{20,80}$")
 
+        /** Former hosts of the same backend, accepted only when the app points at the key. */
+        private val FORMER_HOSTS = mapOf("inteldes.upokoro.id" to "inteldes.at-in.site")
+
         fun parse(raw: String, serverUrl: String): PairingLink? {
             val uri = runCatching { URI(raw.trim()) }.getOrNull() ?: return null
             val server = runCatching { URI(serverUrl) }.getOrNull() ?: return null
             if (uri.scheme != "https") return null                              // no http:, intent:, javascript:, …
             if (uri.userInfo != null) return null                               // https://inteldes.at-in.site@evil.com
             val host = uri.host ?: return null
-            if (!host.equals(server.host, ignoreCase = true)) return null       // must be exactly our server
+            val ours = listOfNotNull(server.host, FORMER_HOSTS[server.host])
+            if (ours.none { host.equals(it, ignoreCase = true) }) return null    // must be exactly our server
             if (uri.port != -1 && uri.port != 443) return null
             if (uri.path != "/pair") return null
             val fragment = uri.rawFragment ?: return null

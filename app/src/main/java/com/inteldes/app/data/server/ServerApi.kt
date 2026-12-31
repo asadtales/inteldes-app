@@ -29,7 +29,7 @@ interface TokenStore {
 }
 
 /**
- * The server's auth API (https://inteldes.at-in.site, see docs/server/PAIRING_QR_ANDROID.md).
+ * The server's auth API (https://inteldes.upokoro.id, see docs/server/PAIRING_QR_ANDROID.md).
  *
  * Deliberately has NO logging interceptor: bodies of the auth endpoints carry passwords, tokens and pairing
  * codes, which must never reach Logcat.

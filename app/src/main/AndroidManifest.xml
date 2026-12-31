@@ -47,6 +47,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="inteldes.upokoro.id" android:pathPrefix="/pair" />
+                <!-- Old domain: QR codes made before the move still open the app. -->
                 <data android:scheme="https" android:host="inteldes.at-in.site" android:pathPrefix="/pair" />
             </intent-filter>
             <!-- The browser handing back a Google / portal login (the server redirects here with a one-time code).

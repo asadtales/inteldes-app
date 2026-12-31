@@ -23,8 +23,8 @@ class AppLoginTest {
 
     @Test
     fun theStartUrlCarriesOnlyTheChallengeAndStateNeverTheVerifier() {
-        val url = AppLoginLink.startUrl("https://inteldes.at-in.site/", "google", "CH", "ST")
-        assertEquals("https://inteldes.at-in.site/auth/app/start?provider=google&challenge=CH&state=ST", url)
+        val url = AppLoginLink.startUrl("https://inteldes.upokoro.id/", "google", "CH", "ST")
+        assertEquals("https://inteldes.upokoro.id/auth/app/start?provider=google&challenge=CH&state=ST", url)
     }
 
     @Test
@@ -35,7 +35,7 @@ class AppLoginTest {
         assertNull(AppLoginLink.parse(ok, "OTHER"))                                   // forged or stale link
         assertNull(AppLoginLink.parse(ok, null))                                      // no login was started
         assertNull(AppLoginLink.parse("inteldes://record", "S1"))
-        assertNull(AppLoginLink.parse("https://inteldes.at-in.site/auth/callback?code=$code&state=S1", "S1"))
+        assertNull(AppLoginLink.parse("https://inteldes.upokoro.id/auth/callback?code=$code&state=S1", "S1"))
         assertNull(AppLoginLink.parse("inteldes://auth/callback?code=pendek&state=S1", "S1"))     // not a code
         assertNull(AppLoginLink.parse("inteldes://auth/lain?code=$code&state=S1", "S1"))
     }
